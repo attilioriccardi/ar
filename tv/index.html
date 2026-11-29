@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capodanno al Serre Marie con Attilio Riccardi</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--notte:#0C1B30;--notte-chiara:#17324F;--neve:#EEF3F6;--brina:#9DBBD1;--champagne:#E9C46A;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:#0C1B30;
+  background:radial-gradient(120% 90% at 50% 110%, #17324F 0%, #0C1B30 65%);
+  color:#EEF3F6;
+  font-family:"Big Shoulders Display", Impact, "Arial Narrow Bold", "Arial Narrow", sans-serif;
+  overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+body.idle{cursor:none}
+.pieno{position:fixed;top:0;right:0;bottom:0;left:0}
+#monti{position:fixed;left:0;right:0;bottom:0;width:100%;height:32vh;z-index:1}
+
+/* Scena foto */
+#scena-foto{z-index:2;background:#0C1B30;opacity:0;transition:opacity 1.2s}
+body[data-scena="foto"] #scena-foto{opacity:1}
+#scena-foto img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+#scena-foto img.attiva{opacity:1;animation:avvicina 10s linear both;transform-origin:50% 30%}
+@keyframes avvicina{from{transform:scale(1)}to{transform:scale(1.08)}}
+#scena-foto:after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(rgba(12,27,48,0),rgba(12,27,48,.85))}
+#didascalia{position:absolute;left:4vw;bottom:5vh;z-index:1;margin:0;max-width:60vw;line-height:1.05;font-weight:700;font-size:6vh;text-shadow:0 0 .4em rgba(12,27,48,.9)}
+
+#neve{z-index:3} #fuochi{z-index:4}
+canvas{pointer-events:none}
+
+/* Scena countdown */
+#scena-conto{
+  z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:4vh 4vw;transition:opacity 1s;text-shadow:0 0 .4em rgba(12,27,48,.85);
+}
+body:not([data-scena="conto"]) #scena-conto{opacity:0}
+#sopra{margin:0 0 1.5vh;font-weight:500;font-size:7vh;font-size:min(4.6vw,7.5vh);color:#9DBBD1;letter-spacing:.03em}
+#numero{font-weight:800;font-size:30vh;font-size:min(19vw,34vh);line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap}
+#numero.giorni{font-size:18vh;font-size:min(10vw,20vh)}
+#sotto{margin:1.5vh 0 0;font-weight:500;font-size:5vh;font-size:min(3.4vw,5.5vh);color:#9DBBD1}
+body[data-fase="minuto"] #numero{font-size:44vh;font-size:min(50vh,44vw);font-weight:900}
+body[data-fase="finale"] #numero{font-size:72vh;font-size:min(80vh,72vw);font-weight:900;line-height:.82}
+body[data-fase="finale"] #sopra, body[data-fase="finale"] #sotto, body[data-fase="festa"] #sopra{visibility:hidden}
+body[data-fase="festa"] #numero{color:#E9C46A;font-size:32vh;font-size:min(21vw,36vh);font-weight:900;animation:sboccia 1.4s cubic-bezier(.2,.8,.2,1) both}
+body[data-fase="festa"] #sotto{color:#EEF3F6}
+#numero.battito{animation:battito .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes battito{from{transform:scale(1.3);opacity:.35}to{transform:scale(1);opacity:1}}
+@keyframes sboccia{from{transform:scale(.6);opacity:0;letter-spacing:.3em}to{transform:scale(1);opacity:1;letter-spacing:0}}
+
+/* Scena pubblicità */
+#scena-promo{
+  z-index:6;display:flex;align-items:center;justify-content:center;padding:6vh 5vw;
+  background:rgba(12,27,48,.82);opacity:0;transition:opacity .9s;
+}
+body[data-scena="promo"] #scena-promo{opacity:1}
+.scheda{display:flex;align-items:center;width:100%;max-width:170vh;transform:translateY(8vh);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+body[data-scena="promo"] .scheda{transform:none}
+.manifesto{flex:none;height:84vh;margin-right:5vw}
+.manifesto img{display:block;height:100%;width:auto;max-width:44vw;object-fit:contain;border-radius:6px;box-shadow:0 2vh 6vh rgba(0,0,0,.55)}
+.manifesto-grafico{
+  position:relative;height:100%;width:56vh;max-width:40vw;overflow:hidden;border-radius:6px;
+  background:linear-gradient(180deg,#17324F 0%,#0C1B30 100%);border:1px solid rgba(233,196,106,.45);
+  display:flex;flex-direction:column;justify-content:flex-start;padding:5vh 4vh;box-shadow:0 2vh 6vh rgba(0,0,0,.55);
+}
+.manifesto-grafico svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:30%}
+.mg-data{font-weight:900;font-size:17vh;line-height:.85;color:#E9C46A}
+.mg-anno{font-weight:700;font-size:5vh;color:#9DBBD1;margin-top:1vh}
+.mg-luogo{position:relative;margin-top:5vh;font-weight:700;font-size:4.4vh;line-height:1.1;color:#EEF3F6}
+.mg-nome{position:relative;margin-top:auto;font-weight:800;font-size:8vh;line-height:.95}
+.mg-ruolo{position:relative;font-weight:500;font-size:3.6vh;color:#9DBBD1;margin-top:1vh}
+.info{flex:1;min-width:0}
+.info h1{margin:0;font-weight:900;font-size:10vh;line-height:.92;color:#EEF3F6}
+.info .chi{margin:1.5vh 0 0;font-weight:500;font-size:4.4vh;color:#E9C46A}
+.programma{display:grid;grid-template-columns:auto 1fr;margin:3vh 0 0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.programma dt{font-weight:700;font-size:3.1vh;color:#E9C46A;padding:.9vh 3vh .9vh 0;white-space:nowrap}
+.programma dd{margin:0;font-size:3.1vh;padding:.9vh 0;border-bottom:1px solid rgba(157,187,209,.22)}
+.prezzo{margin:3.5vh 0 0;font-weight:800;font-size:5.6vh;line-height:1;color:#E9C46A}
+.prezzo small{font-weight:500;font-size:3.2vh;color:#9DBBD1;margin-left:2vh}
+.prenota{margin:1.8vh 0 0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:3.2vh;font-weight:600}
+.qr{display:flex;align-items:center;margin-top:3.5vh}
+.qr svg{width:17vh;height:17vh;flex:none;border-radius:8px;margin-right:3vh}
+.qr p{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:3vh;color:#9DBBD1;line-height:1.35}
+.qr strong{display:block;color:#EEF3F6;font-size:3.6vh}
+
+/* Countdown piccolo, visibile durante foto e pubblicità */
+#badge{
+  position:fixed;bottom:3vh;right:3vw;z-index:7;text-align:right;
+  background:rgba(12,27,48,.86);border:1px solid rgba(157,187,209,.4);border-radius:12px;padding:1.4vh 2.2vh;
+  opacity:0;transition:opacity .8s;
+}
+body[data-scena="foto"] #badge, body[data-scena="promo"] #badge{opacity:1}
+#badge span{display:block;font-weight:500;font-size:2.8vh;color:#9DBBD1}
+#badge strong{display:block;font-weight:800;font-size:6vh;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+@media (prefers-reduced-motion: reduce){
+  #numero.battito, body[data-fase="festa"] #numero, #scena-foto img.attiva{animation:none}
+  .scheda{transition:none;transform:none}
+}
+</style>
+</head>
+<body data-scena="conto" data-fase="attesa">
+<svg id="monti" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 400 L0 250 L120 190 L210 230 L330 120 L420 180 L520 140 L640 220 L760 90 L860 170 L960 130 L1080 210 L1200 110 L1300 180 L1420 150 L1520 220 L1600 190 L1600 400Z" fill="#132A45"/>
+  <path d="M0 400 L0 310 L150 270 L280 300 L400 240 L540 290 L700 250 L820 300 L980 260 L1120 300 L1260 250 L1400 290 L1600 270 L1600 400Z" fill="#0F2239"/>
+</svg>
+
+<div id="scena-foto" class="pieno" aria-hidden="true">
+  <img id="foto-a" alt=""><img id="foto-b" alt="">
+  <p id="didascalia"></p>
+</div>
+
+<canvas id="neve" class="pieno"></canvas>
+<canvas id="fuochi" class="pieno"></canvas>
+
+<main id="scena-conto" class="pieno">
+  <p id="sopra">A Capodanno mancano</p>
+  <div id="numero">--:--</div>
+  <p id="sotto"></p>
+</main>
+
+<section id="scena-promo" class="pieno">
+  <div class="scheda">
+    <div class="manifesto" id="manifesto"></div>
+    <div class="info">
+      <h1 id="titolo"></h1>
+      <p class="chi" id="chi"></p>
+      <dl class="programma" id="programma"></dl>
+      <p class="prezzo" id="prezzo"></p>
+      <p class="prenota" id="prenota"></p>
+      <div class="qr">
+        <svg viewBox="-2 -2 33 33" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR code per attilioriccardi.it"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM14 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z" fill="#0C1B30"/></svg>
+        <p><strong>Inquadra il codice</strong><span id="sito"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="badge"><span>A Capodanno mancano</span><strong id="badge-tempo">--</strong></div>
+
+<script>
+/* ============================================================
+   IMPOSTAZIONI: modifica solo questa parte
+   ============================================================ */
+var CONFIG = {
+  // Locandina: metti il file nella stessa cartella e scrivi il nome, es. 'locandina.jpg'.
+  // Se lasci vuoto, compare una locandina grafica generata dalla pagina.
+  locandina: 'locandina.jpg',
+
+  // Foto a rotazione: mettile nella cartella "foto" e scrivi qui i nomi.
+  // Esempio: ['foto/live-1.jpg', 'foto/live-2.jpg', 'foto/camping.jpg']
+  foto: ['foto/live-1.jpg', 'foto/live-2.jpg', 'foto/live-3.jpg'],
+  didascaliaFoto: '31 dicembre: Capodanno Live al Serre Marie',
+  fotoPerGiro: 3,
+
+  // Durata di ogni momento, in secondi
+  secondi: { countdown: 40, foto: 7, pubblicita: 18 },
+
+  titolo: 'Capodanno Live',
+  chi: 'Attilio Riccardi: loop station, chitarra e voce',
+  sottoCountdown: 'Capodanno Live al Camping Serre Marie con Attilio Riccardi',
+  programma: [
+    ['Cenone', 'Accoglienza e cena con musica'],
+    ['22:30', 'Revival party dal vivo'],
+    ['00:00', 'Brindisi e karaoke'],
+    ['Dopo', 'Si balla fino a tardi']
+  ],
+  // Se lasci vuote queste righe, non compaiono.
+  prezzo: '€ 60 a persona',
+  acconto: 'cenone + serata, acconto € 20',
+  prenotazioni: 'Prenotazione obbligatoria: Barotto, 346 852 80 52',
+  sito: 'attilioriccardi.it'
+};
+/* ============================================================ */
+
+var MEZZANOTTE = new Date(2027, 0, 1, 0, 0, 0).getTime();
+var ANNO = 2027;
+var scarto = 0, prova = null, faseAttuale = '', testoAttuale = '', testoBadge = '', inizioFesta = 0, prossimoLancio = 0;
+var scena = 'conto', fineScena = 0, fotoSuccessiva = 0, fotoNelGiro = 0, fotoAttiva = 0;
+
+function $(id) { return document.getElementById(id); }
+function due(n) { return (n < 10 ? '0' : '') + n; }
+var numero = $('numero'), sopra = $('sopra'), sotto = $('sotto'), badgeTempo = $('badge-tempo');
+var riduci = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Contenuti della pubblicità */
+$('titolo').textContent = CONFIG.titolo;
+$('chi').textContent = CONFIG.chi;
+$('sito').textContent = CONFIG.sito;
+sotto.textContent = CONFIG.sottoCountdown;
+$('didascalia').textContent = CONFIG.didascaliaFoto;
+var dl = $('programma');
+CONFIG.programma.forEach(function (r) {
+  var dt = document.createElement('dt'), dd = document.createElement('dd');
+  dt.textContent = r[0]; dd.textContent = r[1];
+  dl.appendChild(dt); dl.appendChild(dd);
+});
+if (CONFIG.prenotazioni) $('prenota').textContent = CONFIG.prenotazioni; else $('prenota').style.display = 'none';
+if (CONFIG.prezzo) {
+  $('prezzo').textContent = CONFIG.prezzo;
+  if (CONFIG.acconto) { var sm = document.createElement('small'); sm.textContent = CONFIG.acconto; $('prezzo').appendChild(sm); }
+} else $('prezzo').style.display = 'none';
+
+function manifestoGrafico() {
+  $('manifesto').innerHTML =
+    '<div class="manifesto-grafico">' +
+      '<div class="mg-data">31.12</div><div class="mg-anno">Notte di Capodanno</div>' +
+      '<div class="mg-luogo">Camping Serre Marie<br>Fenestrelle</div>' +
+      '<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L0 120 L70 80 L130 110 L200 40 L260 90 L330 60 L400 100 L400 200Z" fill="#132A45"/><path d="M0 200 L0 160 L90 135 L170 160 L250 125 L330 150 L400 135 L400 200Z" fill="#0F2239"/></svg>' +
+      '<div class="mg-nome">Attilio<br>Riccardi</div><div class="mg-ruolo">one man band live</div>' +
+    '</div>';
+}
+if (CONFIG.locandina) {
+  var loc = new Image();
+  loc.alt = 'Locandina del concerto di Capodanno';
+  loc.onerror = manifestoGrafico;
+  loc.src = CONFIG.locandina;
+  $('manifesto').appendChild(loc);
+} else manifestoGrafico();
+
+/* Countdown */
+function scomponi(ms) {
+  var s = Math.ceil(ms / 1000);
+  var g = Math.floor(s / 86400); s -= g * 86400;
+  var h = Math.floor(s / 3600); s -= h * 3600;
+  var m = Math.floor(s / 60); s -= m * 60;
+  return { g: g, h: h, m: m, s: s };
+}
+function formatta(ms) {
+  var t = scomponi(ms);
+  numero.classList.toggle('giorni', t.g > 0);
+  if (t.g > 0) return t.g + (t.g === 1 ? ' giorno ' : ' giorni ') + due(t.h) + ':' + due(t.m) + ':' + due(t.s);
+  if (t.h > 0) return t.h + ':' + due(t.m) + ':' + due(t.s);
+  return t.m + ':' + due(t.s);
+}
+function formattaBreve(ms) {
+  var t = scomponi(ms);
+  if (t.g > 0) return t.g + ' g ' + due(t.h) + ':' + due(t.m) + ':' + due(t.s);
+  return t.h + ':' + due(t.m) + ':' + due(t.s);
+}
+
+/* Rotazione delle scene */
+var imgs = [$('foto-a'), $('foto-b')];
+CONFIG.foto.forEach(function (src) { var i = new Image(); i.src = src; });
+
+function impostaScena(s, secondi) {
+  scena = s;
+  document.body.setAttribute('data-scena', s);
+  fineScena = Date.now() + secondi * 1000;
+}
+function mostraFoto() {
+  var src = CONFIG.foto[fotoSuccessiva % CONFIG.foto.length];
+  fotoSuccessiva++; fotoNelGiro++;
+  var nuova = imgs[1 - fotoAttiva], vecchia = imgs[fotoAttiva];
+  function pronta() {
+    nuova.classList.remove('attiva'); void nuova.offsetWidth; nuova.classList.add('attiva');
+    vecchia.classList.remove('attiva');
+    fotoAttiva = 1 - fotoAttiva;
+  }
+  nuova.onload = pronta;
+  nuova.onerror = function () { fineScena = 0; };
+  if (nuova.getAttribute('src') === src && nuova.complete) pronta(); else nuova.src = src;
+  impostaScena('foto', CONFIG.secondi.foto);
+}
+function avanza() {
+  var quante = Math.min(CONFIG.fotoPerGiro, CONFIG.foto.length);
+  if (scena === 'conto') {
+    fotoNelGiro = 0;
+    if (quante > 0) mostraFoto(); else impostaScena('promo', CONFIG.secondi.pubblicita);
+  } else if (scena === 'foto') {
+    if (fotoNelGiro < quante) mostraFoto(); else impostaScena('promo', CONFIG.secondi.pubblicita);
+  } else impostaScena('conto', CONFIG.secondi.countdown);
+}
+
+function tick() {
+  var ora = Date.now() + scarto;
+  var resto = (prova !== null ? prova : MEZZANOTTE) - ora;
+  var fase = resto <= 0 ? 'festa' : resto <= 10000 ? 'finale' : resto <= 60000 ? 'minuto' : 'attesa';
+  if (fase !== faseAttuale) {
+    document.body.setAttribute('data-fase', fase);
+    numero.classList.remove('giorni', 'battito');
+    sopra.textContent = fase === 'minuto' ? 'Ultimo minuto' : 'A Capodanno mancano';
+    sotto.textContent = fase === 'festa' ? 'Auguri a tutti!' : CONFIG.sottoCountdown;
+    if (fase === 'festa') { inizioFesta = performance.now(); prossimoLancio = 0; }
+    faseAttuale = fase; testoAttuale = '';
+  }
+  // Nell'ultimo minuto e a mezzanotte resta solo il countdown
+  if (fase !== 'attesa') { if (scena !== 'conto') impostaScena('conto', 0); }
+  else if (Date.now() >= fineScena) avanza();
+
+  var testo = fase === 'festa' ? 'Buon ' + ANNO : fase === 'attesa' ? formatta(resto) : String(Math.ceil(resto / 1000));
+  if (testo !== testoAttuale) {
+    numero.textContent = testo;
+    if (fase === 'finale' && !riduci) { numero.classList.remove('battito'); void numero.offsetWidth; numero.classList.add('battito'); }
+    testoAttuale = testo;
+  }
+  if (fase === 'attesa') {
+    var b = formattaBreve(resto);
+    if (b !== testoBadge) { badgeTempo.textContent = b; testoBadge = b; }
+  }
+}
+
+/* Neve e fuochi d’artificio */
+var cvN = $('neve'), cxN = cvN.getContext('2d'), cvF = $('fuochi'), cxF = cvF.getContext('2d');
+var W = 0, H = 0;
+function ridimensiona() {
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  [[cvN, cxN], [cvF, cxF]].forEach(function (c) {
+    c[0].width = Math.round(W * dpr); c[0].height = Math.round(H * dpr);
+    c[0].style.width = W + 'px'; c[0].style.height = H + 'px';
+    c[1].setTransform(dpr, 0, 0, dpr, 0, 0);
+  });
+}
+ridimensiona();
+addEventListener('resize', ridimensiona);
+
+function fiocco(iniziale) {
+  return { x: Math.random() * W, y: iniziale ? Math.random() * H : -6, r: Math.random() * 2.2 + 0.6,
+           vy: Math.random() * 0.45 + 0.2, deriva: Math.random() * 0.4 + 0.1, fase: Math.random() * Math.PI * 2 };
+}
+var fiocchi = [];
+for (var i = 0; i < (riduci ? 0 : 120); i++) fiocchi.push(fiocco(true));
+
+var colori = ['#E9C46A', '#F6E7B8', '#EEF3F6', '#9DBBD1', '#E8735A', '#86C9A8'];
+var razzi = [], scintille = [];
+function scala() { return Math.max(H, 400) / 900; }
+function coloreACaso() { return colori[Math.floor(Math.random() * colori.length)]; }
+function lancia() {
+  var s = scala(), g = 0.11 * s, quota = H * (0.45 + Math.random() * 0.3);
+  razzi.push({ x: W * (0.12 + Math.random() * 0.76), y: H + 10, vx: (Math.random() - 0.5) * 1.2 * s,
+               vy: -Math.sqrt(2 * g * quota), g: g, colore: coloreACaso() });
+}
+function esplodi(r) {
+  var s = scala(), n = riduci ? 40 : 80 + Math.floor(Math.random() * 50);
+  var forza = (2.6 + Math.random() * 2.2) * s, secondo = Math.random() < 0.35 ? coloreACaso() : r.colore;
+  for (var i = 0; i < n; i++) {
+    var a = Math.PI * 2 * i / n + Math.random() * 0.2, v = forza * (0.55 + Math.random() * 0.45);
+    scintille.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vita: 1,
+                     cala: 0.010 + Math.random() * 0.010, colore: i % 2 ? secondo : r.colore, g: 0.045 * s });
+  }
+}
+function frame(t) {
+  tick();
+  var festa = faseAttuale === 'festa';
+  cxN.clearRect(0, 0, W, H);
+  cxN.fillStyle = 'rgba(238,243,246,' + (festa ? 0.35 : scena === 'conto' ? 0.75 : 0.45) + ')';
+  fiocchi.forEach(function (f) {
+    f.y += f.vy; f.fase += 0.01; f.x += Math.sin(f.fase) * f.deriva * 0.5;
+    if (f.y > H + 6) { var n = fiocco(false); for (var k in n) f[k] = n[k]; }
+    cxN.beginPath(); cxN.arc(f.x, f.y, f.r, 0, Math.PI * 2); cxN.fill();
+  });
+  cxF.globalCompositeOperation = 'destination-out';
+  cxF.fillStyle = 'rgba(0,0,0,0.18)'; cxF.fillRect(0, 0, W, H);
+  cxF.globalCompositeOperation = 'lighter';
+  if (festa && t >= prossimoLancio) {
+    var intenso = (t - inizioFesta) / 1000 < 90;
+    lancia(); if (intenso && Math.random() < 0.4) lancia();
+    prossimoLancio = t + (intenso ? 280 + Math.random() * 420 : 900 + Math.random() * 1600) * (riduci ? 3 : 1);
+  }
+  for (var i = razzi.length - 1; i >= 0; i--) {
+    var r = razzi[i]; r.x += r.vx; r.y += r.vy; r.vy += r.g;
+    cxF.fillStyle = r.colore; cxF.fillRect(r.x - 1.5, r.y - 1.5, 3, 3);
+    if (r.vy >= -0.6) { esplodi(r); razzi.splice(i, 1); }
+  }
+  var raggio = 1.8 * scala() + 0.4;
+  for (var j = scintille.length - 1; j >= 0; j--) {
+    var p = scintille[j];
+    p.vx *= 0.985; p.vy = p.vy * 0.985 + p.g; p.x += p.vx; p.y += p.vy; p.vita -= p.cala;
+    if (p.vita <= 0) { scintille.splice(j, 1); continue; }
+    cxF.globalAlpha = Math.min(1, p.vita * 1.3); cxF.fillStyle = p.colore;
+    cxF.beginPath(); cxF.arc(p.x, p.y, raggio, 0, Math.PI * 2); cxF.fill();
+  }
+  cxF.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+
+/* Comandi (per le prove): clic = schermo intero; N = scena successiva; P = pubblicità; T = prova mezzanotte; R = orologio reale */
+function schermoIntero() {
+  var el = document.documentElement;
+  var attivo = document.fullscreenElement || document.webkitFullscreenElement;
+  if (attivo) return;
+  var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (fn) { var r = fn.call(el); if (r && r.catch) r.catch(function () {}); }
+}
+document.addEventListener('click', schermoIntero);
+addEventListener('keydown', function (e) {
+  var k = (e.key || '').toLowerCase();
+  if (k === 'f') schermoIntero();
+  else if (k === 'n') fineScena = 0;
+  else if (k === 'p') impostaScena('promo', CONFIG.secondi.pubblicita);
+  else if (k === 't') prova = Date.now() + scarto + 15000;
+  else if (k === 'r') prova = null;
+});
+var timerCursore;
+function cursoreAttivo() {
+  document.body.classList.remove('idle'); clearTimeout(timerCursore);
+  timerCursore = setTimeout(function () { document.body.classList.add('idle'); }, 2500);
+}
+addEventListener('mousemove', cursoreAttivo);
+cursoreAttivo();
+if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {});
+
+impostaScena('conto', CONFIG.secondi.countdown);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Metti qui le foto (JPG o WebP, orizzontali, circa 1920 px di larghezza)
+e scrivi i loro nomi nella parte IMPOSTAZIONI di index.html.
